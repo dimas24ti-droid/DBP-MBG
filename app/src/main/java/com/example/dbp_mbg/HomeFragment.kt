@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.dbp_mbg.Auth.AuthActivity
 import com.example.dbp_mbg.pertemuan_10.TenthActivity
+import com.example.dbp_mbg.pertemuan_13.ThirteenthActivity
 
 class HomeFragment : Fragment() {
 
@@ -36,6 +37,21 @@ class HomeFragment : Fragment() {
 
         view.findViewById<Button>(R.id.btnPertemuan10)?.setOnClickListener {
             val intent = Intent(requireContext(), TenthActivity::class.java)
+            startActivity(intent)
+        }
+
+        view.findViewById<Button>(R.id.btnPertemuan13)?.setOnClickListener {
+            val intent = Intent(requireContext(), ThirteenthActivity::class.java)
+            startActivity(intent)
+        }
+
+        view.findViewById<Button>(R.id.btnOpenKalkulatorHome)?.setOnClickListener {
+            val intent = Intent(requireContext(), KalkulatorActivity::class.java)
+            startActivity(intent)
+        }
+
+        view.findViewById<Button>(R.id.btnOpenJadwalHome)?.setOnClickListener {
+            val intent = Intent(requireContext(), JadwalMenuActivity::class.java)
             startActivity(intent)
         }
 

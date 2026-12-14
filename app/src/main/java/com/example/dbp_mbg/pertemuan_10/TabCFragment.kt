@@ -15,21 +15,16 @@ class TabCFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val productList = listOf(
-        ProductModel("Sepatu Running Nike", "Rp 850.000", "https://picsum.photos/seed/shoe1/400/300"),
-        ProductModel("Kemeja Flannel", "Rp 320.000", "https://picsum.photos/seed/shirt1/400/300"),
-        ProductModel("Tas Ransel Laptop", "Rp 450.000", "https://picsum.photos/seed/bag1/400/300"),
-        ProductModel("Jam Tangan Casio", "Rp 1.200.000", "https://picsum.photos/seed/watch1/400/300"),
-        ProductModel("Headphone Sony", "Rp 1.500.000", "https://picsum.photos/seed/audio1/400/300"),
-        ProductModel("Kaos Polos Premium", "Rp 150.000", "https://picsum.photos/seed/tshirt1/400/300"),
-        ProductModel("Celana Jogger", "Rp 280.000", "https://picsum.photos/seed/pants1/400/300"),
-        ProductModel("Sneakers Adidas", "Rp 950.000", "https://picsum.photos/seed/shoe2/400/300"),
-        ProductModel("Dompet Kulit", "Rp 220.000", "https://picsum.photos/seed/wallet1/400/300"),
-        ProductModel("Topi Baseball", "Rp 120.000", "https://picsum.photos/seed/hat1/400/300"),
-        ProductModel("Mouse Gaming RGB", "Rp 275.000", "https://picsum.photos/seed/mouse1/400/300"),
-        ProductModel("Keyboard Mechanical", "Rp 780.000", "https://picsum.photos/seed/keyboard1/400/300"),
-        ProductModel("Monitor LG 24 Inch", "Rp 2.100.000", "https://picsum.photos/seed/monitor1/400/300"),
-        ProductModel("Power Bank 20000mAh", "Rp 350.000", "https://picsum.photos/seed/powerbank1/400/300"),
-        ProductModel("Charger Fast Charging", "Rp 180.000", "https://picsum.photos/seed/charger1/400/300")
+        ProductModel("Nasi + Ayam Goreng Lengkuas & Sayur Bayam", "550 Kkal • Rp 15.000", "https://picsum.photos/seed/mbgfood1/400/300"),
+        ProductModel("Nasi Merah + Telur Dadar & Capcay Kuah", "520 Kkal • Rp 12.000", "https://picsum.photos/seed/mbgfood2/400/300"),
+        ProductModel("Nasi Putih + Ikan Kembung & Sayur Asam", "540 Kkal • Rp 14.000", "https://picsum.photos/seed/mbgfood3/400/300"),
+        ProductModel("Nasi Putih + Semur Daging & Cah Brokoli", "580 Kkal • Rp 18.000", "https://picsum.photos/seed/mbgfood4/400/300"),
+        ProductModel("Sup Ayam Makaroni + Perkedel & Susu", "600 Kkal • Rp 16.000", "https://picsum.photos/seed/mbgfood5/400/300"),
+        ProductModel("Bubur Ayam Sehat & Buah Jeruk Segar", "480 Kkal • Rp 10.000", "https://picsum.photos/seed/mbgfood6/400/300"),
+        ProductModel("Nasi Tim Telur Puyuh & Sup Wortel", "490 Kkal • Rp 11.000", "https://picsum.photos/seed/mbgfood7/400/300"),
+        ProductModel("Paket Menu Ikan Tuna & Buah Pisang", "570 Kkal • Rp 17.000", "https://picsum.photos/seed/mbgfood8/400/300"),
+        ProductModel("Nasi Kuning Mini + Abon Sapi & Telur", "560 Kkal • Rp 15.000", "https://picsum.photos/seed/mbgfood9/400/300"),
+        ProductModel("Sup Sayur Komplit + Tempe & Semangka", "450 Kkal • Rp 10.000", "https://picsum.photos/seed/mbgfood10/400/300")
     )
 
     override fun onCreateView(
@@ -44,7 +39,7 @@ class TabCFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         val adapter = ProductAdapter(productList) { selectedItem ->
-            Toast.makeText(requireContext(), "Anda memilih ${selectedItem.name}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), "Menu dipilih: ${selectedItem.name}", Toast.LENGTH_SHORT).show()
         }
 
         binding.rvProducts.apply {

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
     <application
         android:allowBackup="true"
         android:icon="@drawable/logo_mbg"
@@ -9,40 +14,62 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.DBPMBG">
 
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
         <activity
-            android:name=".DistribusiActivity"
+            android:name="com.example.dbp_mbg.DistribusiActivity"
             android:exported="false" />
 
         <activity
-            android:name=".DistribusiProfileActivity"
+            android:name="com.example.dbp_mbg.DistribusiProfileActivity"
             android:exported="false" />
 
         <activity
-            android:name=".StokActivity"
+            android:name="com.example.dbp_mbg.StokActivity"
             android:exported="false" />
 
         <activity
-            android:name=".ProduksiActivity"
+            android:name="com.example.dbp_mbg.ProduksiActivity"
             android:exported="false" />
 
         <activity
-            android:name=".KalkulatorActivity"
+            android:name="com.example.dbp_mbg.KalkulatorActivity"
             android:exported="false" />
 
         <activity
-            android:name=".JadwalMenuActivity"
+            android:name="com.example.dbp_mbg.JadwalMenuActivity"
             android:exported="false" />
 
         <activity
-            android:name=".pertemuan_10.TenthActivity"
+            android:name="com.example.dbp_mbg.pertemuan_10.TenthActivity"
             android:exported="false" />
 
         <activity
-            android:name=".tutorial.TutorialMessageActivity"
+            android:name="com.example.dbp_mbg.pertemuan_13.ThirteenthActivity"
             android:exported="false" />
 
         <activity
-            android:name=".splash.OnboardingActivity"
+            android:name="com.example.dbp_mbg.tutorial.TutorialMessageActivity"
+            android:exported="false" />
+
+        <activity
+            android:name="com.example.dbp_mbg.Auth.RegisterActivity"
+            android:exported="false" />
+
+        <activity
+            android:name="com.example.dbp_mbg.Auth.OtpVerificationActivity"
+            android:exported="false" />
+
+        <activity
+            android:name="com.example.dbp_mbg.splash.OnboardingActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -51,25 +78,25 @@
         </activity>
 
         <activity
-            android:name=".DeveloperActivity"
+            android:name="com.example.dbp_mbg.DeveloperActivity"
             android:exported="false" />
 
         <activity
-            android:name=".Auth.AuthActivity"
+            android:name="com.example.dbp_mbg.Auth.AuthActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".splash.SplashScreenActivity"
+            android:name="com.example.dbp_mbg.splash.SplashScreenActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".BaseActivity"
+            android:name="com.example.dbp_mbg.BaseActivity"
             android:exported="true" />
 
         <activity
-            android:name=".MainActivity"
+            android:name="com.example.dbp_mbg.MainActivity"
             android:exported="true" />
 
     </application>

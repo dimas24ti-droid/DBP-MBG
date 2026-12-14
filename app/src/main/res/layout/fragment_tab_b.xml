@@ -3,14 +3,64 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:gravity="center"
-    android:background="#E8F5E9"
-    android:padding="24dp">
+    android:background="#F3F8FC"
+    android:padding="24dp"
+    android:gravity="center_horizontal">
+
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Ini adalah Konten Tab B"
+        android:text="🥗 Rekap Kandungan Gizi &amp; Kalori"
         android:textSize="20sp"
         android:textStyle="bold"
-        android:textColor="#2E7D32" />
+        android:textColor="#005B96"
+        android:layout_marginBottom="16dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#FFFFFF"
+        android:padding="16dp"
+        android:layout_marginBottom="12dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Rata-rata Kalori per Porsi"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:textSize="16sp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="580 kkal (Standar Gizi Nasional BGN)"
+            android:textColor="#E65100"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:layout_marginTop="4dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#FFFFFF"
+        android:padding="16dp"
+        android:layout_marginBottom="12dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Komposisi Gizi Seimbang"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:textSize="16sp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="• Karbohidrat: 65 g\n• Protein Hewani/Nabati: 25 g\n• Serat &amp; Vitamin (Sayur/Buah): 15 g"
+            android:textColor="#333333"
+            android:textSize="14sp"
+            android:layout_marginTop="4dp" />
+    </LinearLayout>
+
 </LinearLayout>

@@ -26,21 +26,21 @@ class TenthActivity : AppCompatActivity() {
         TabLayoutMediator(binding.tabLayout, binding.viewPager) { tab, position ->
             when (position) {
                 0 -> {
-                    tab.text = "Tab A"
-                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_home)
+                    tab.text = "Porsi Dapur"
+                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_stok)
                     val badge = tab.getOrCreateBadge()
                     badge.isVisible = true
+                    badge.number = 1250
                 }
                 1 -> {
-                    tab.text = "Tab B"
-                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_home)
+                    tab.text = "Rekap Gizi"
+                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_produksi)
                     val badge = tab.getOrCreateBadge()
                     badge.isVisible = true
-                    badge.number = 5
                 }
                 2 -> {
-                    tab.text = "Produk"
-                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_stok)
+                    tab.text = "Menu MBG"
+                    tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_distribusi)
                 }
             }
         }.attach()

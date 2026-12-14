@@ -200,15 +200,65 @@
 
             </GridLayout>
 
-            <!-- Tombol Pertemuan 10 -->
+            <!-- Menu Utama Operasional Dapur -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🍲 Menu Utama Operasional Dapur"
+                android:textColor="#005B96"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp" />
+
             <Button
                 android:id="@+id/btnPertemuan10"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:text="PELAJARI PERTEMUAN 10 (TabLayout &amp; RecyclerView)"
+                android:layout_height="48dp"
+                android:text="📊 Manajemen Porsi &amp; Rekap Gizi Dapur"
                 android:textColor="#FFFFFF"
                 android:textStyle="bold"
                 android:backgroundTint="#673AB7"
+                android:layout_marginBottom="8dp" />
+
+            <Button
+                android:id="@+id/btnPertemuan13"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="📷 Scan &amp; Capture Pengiriman MBG"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:backgroundTint="#009688"
+                android:layout_marginBottom="12dp" />
+
+            <!-- Tombol Fitur Spesifik MBG -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="✨ Fitur Tambahan Gizi &amp; Menu"
+                android:textColor="#005B96"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <Button
+                android:id="@+id/btnOpenKalkulatorHome"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="🧮 Kalkulator Kebutuhan Bahan Gizi"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:backgroundTint="#0072BC"
+                android:layout_marginBottom="8dp" />
+
+            <Button
+                android:id="@+id/btnOpenJadwalHome"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="📅 Jadwal Menu Bergizi Mingguan"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:backgroundTint="#00838F"
                 android:layout_marginBottom="16dp" />
 
             <!-- RecyclerView Section -->

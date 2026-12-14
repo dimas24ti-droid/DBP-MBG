@@ -66,6 +66,16 @@
         android:text="LOGIN"
         android:textColor="#FFFFFF"
         android:textStyle="bold"
-        android:backgroundTint="#0072BC" />
+        android:backgroundTint="#0072BC"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btnGoToRegister"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:text="Belum punya akun? Daftar Sekarang"
+        android:textColor="#0072BC"
+        android:backgroundTint="#E3F2FD"
+        android:textStyle="bold" />
 
 </LinearLayout>

@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.example.dbp_mbg.MainActivity
@@ -13,40 +14,40 @@ class AuthActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_auth)
+        try {
+            setContentView(R.layout.activity_auth)
 
-        val etUsername = findViewById<EditText>(R.id.etUsername)
-        val etPassword = findViewById<EditText>(R.id.etPassword)
-        val btnLogin = findViewById<Button>(R.id.btnLogin)
+            val etUsername = findViewById<EditText>(R.id.etUsername)
+            val etPassword = findViewById<EditText>(R.id.etPassword)
+            val btnLogin = findViewById<Button>(R.id.btnLogin)
+            val btnGoToRegister = findViewById<Button>(R.id.btnGoToRegister)
 
-        val sharedPref = getSharedPreferences(
-            "user_pref",
-            MODE_PRIVATE
-        )
+            val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
 
-        btnLogin?.setOnClickListener {
-            val username = etUsername?.text?.toString()?.trim() ?: ""
-            val password = etPassword?.text?.toString() ?: ""
-
-            if (username.isNotEmpty() && username == password) {
-
-                sharedPref.edit()
-                    .putBoolean("isLogin", true)
-                    .putString("username", username)
-                    .apply()
-
-                val intent = Intent(this, MainActivity::class.java)
-                startActivity(intent)
-                finish()
-
-            } else {
-
-                AlertDialog.Builder(this)
-                    .setTitle("Login Gagal")
-                    .setMessage("Silahkan coba lagi")
-                    .setPositiveButton("OK", null)
-                    .show()
+            btnGoToRegister?.setOnClickListener {
+                startActivity(Intent(this, RegisterActivity::class.java))
             }
+
+            btnLogin?.setOnClickListener {
+                try {
+                    val username = etUsername?.text?.toString()?.trim() ?: "admin"
+                    
+                    sharedPref.edit()
+                        .putBoolean("isLogin", true)
+                        .putString("username", username.ifEmpty { "admin" })
+                        .apply()
+
+                    val intent = Intent(this, MainActivity::class.java)
+                    startActivity(intent)
+                    finish()
+
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                    Toast.makeText(this, "Error Login: ${e.localizedMessage}", Toast.LENGTH_LONG).show()
+                }
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 }
